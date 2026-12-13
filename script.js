@@ -148,6 +148,7 @@
   function showCartView() {
     $("cartView").hidden = false;
     $("checkoutForm").hidden = true;
+    $("deliveryMeter").hidden = false;
   }
 
   function addToCart(id) {
@@ -278,7 +279,9 @@
     if (cart.length === 0) return;
     $("cartOrderSuccess").hidden = true;
     $("cartView").hidden = true;
+    $("deliveryMeter").hidden = true;
     $("checkoutForm").hidden = false;
+    $("cartPanel").querySelector(".offcanvas-body").scrollTop = 0;
     $("coName").focus();
   });
 

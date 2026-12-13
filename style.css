@@ -114,6 +114,7 @@ h1, h2, h3, .brand, .btn {
 }
 .skip-link:focus { top: 1rem; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
 
 .topbar {
   background: var(--panel);
@@ -890,6 +891,12 @@ h1, h2, h3, .brand, .btn {
   transition: border-color .22s var(--ease-out), background-color .22s var(--ease-out), box-shadow .22s var(--ease-out);
 }
 .deal-block .form-control { border-color: transparent; }
+.checkout-form .form-control,
+.checkout-form .form-select {
+  background: var(--surface-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 .form-control:focus,
 .checkout-form .form-select:focus {
   background: var(--surface-solid);
