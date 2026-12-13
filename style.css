@@ -362,7 +362,7 @@ h1, h2, h3, .brand, .btn {
 
 .hero-title {
   font-weight: 900;
-  font-size: clamp(2.15rem, 5.8vw, 4.35rem);
+  font-size: clamp(1.95rem, 5.8vw, 4.35rem);
   line-height: 1.04;
   letter-spacing: -.035em;
   margin-bottom: 1.2rem;
@@ -913,6 +913,7 @@ h1, h2, h3, .brand, .btn {
   padding: .2rem .6rem;
   margin-top: .45rem;
   width: fit-content;
+  max-width: 100%;
   font-weight: 600;
   font-size: .84rem;
 }
@@ -1034,8 +1035,8 @@ h1, h2, h3, .brand, .btn {
   border-bottom: 1px solid var(--line);
   animation: fadeUp .25s var(--ease-out) both;
 }
-.cart-item h3 { font-size: 1rem; font-weight: 800; margin: 0; }
-.cart-item .price { font-weight: 700; text-align: right; }
+.cart-item h3 { font-size: 1rem; font-weight: 800; margin: 0; min-width: 0; overflow-wrap: break-word; }
+.cart-item .price { font-weight: 700; text-align: right; white-space: nowrap; }
 .qty { display: inline-flex; align-items: center; gap: .6rem; }
 .qty button {
   width: 2.15rem;
@@ -1053,6 +1054,7 @@ h1, h2, h3, .brand, .btn {
   transform: scale(1.06);
 }
 .remove-btn {
+  justify-self: end;
   background: none;
   border: 0;
   color: var(--error);
@@ -1073,6 +1075,7 @@ h1, h2, h3, .brand, .btn {
 .cart-total-row { border-top: 1px solid var(--line); }
 
 .checkout-form {
+  padding-bottom: 1rem;
   animation: fadeUp .25s var(--ease-out) both;
 }
 .order-success {
@@ -1182,10 +1185,14 @@ h1, h2, h3, .brand, .btn {
 
 @media (max-width: 575.98px) {
   .topbar { font-size: .8rem; padding: .45rem .75rem; }
+  .hero-eyebrow { font-size: .78rem; padding: .3rem .75rem; }
   .hero-actions .btn { flex: 1 1 100%; text-align: center; }
   .hero-stats {
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .6rem;
+  }
+  .hero-stat:last-child {
+    grid-column: 1 / -1;
   }
   .shop-toolbar {
     flex-direction: column;
@@ -1213,6 +1220,12 @@ h1, h2, h3, .brand, .btn {
   .cart-btn-icon { width: .95rem; height: .95rem; }
   .cart-count { min-width: 1.3rem; height: 1.3rem; font-size: .75rem; }
   .navbar-toggler { padding: .28rem .45rem; }
+}
+
+@media (max-width: 339.98px) {
+  .cart-btn-icon { display: none; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .hero-stat:last-child { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
