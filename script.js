@@ -206,7 +206,7 @@
 
     var pct = Math.min(100, Math.round((totals.subtotal / FREE_DELIVERY_THRESHOLD) * 100));
     var fill = $("deliveryFill");
-    fill.style.width = pct + "%";
+    fill.style.transform = "scaleX(" + (pct / 100) + ")";
     fill.classList.toggle("is-complete", totals.subtotal >= FREE_DELIVERY_THRESHOLD);
     $("deliveryTrack").setAttribute("aria-valuenow", String(pct));
     if (totals.subtotal >= FREE_DELIVERY_THRESHOLD) {
