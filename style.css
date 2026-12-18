@@ -71,13 +71,16 @@ html {
 }
 
 body {
-  position: relative;
   min-height: 100vh;
-  overflow-x: clip;
   background-color: var(--bg);
   color: var(--text);
   font-family: "Public Sans", system-ui, sans-serif;
   line-height: 1.6;
+}
+
+main,
+.site-footer {
+  overflow-x: clip;
 }
 
 h1, h2, h3, .brand, .btn {
@@ -133,9 +136,11 @@ h1, h2, h3, .brand, .btn {
 .site-nav {
   background: var(--nav-glass);
   border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1020;
 }
 
 .brand {
