@@ -103,11 +103,30 @@ h1, h2, h3, .brand, .btn {
 .topbar {
   background: var(--panel);
   color: var(--panel-text);
-  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
   font-size: .85rem;
   font-weight: 500;
-  padding: .48rem 1rem;
+  padding: .48rem 0;
   letter-spacing: .01em;
+}
+.topbar-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRtl 24s linear infinite;
+}
+.topbar:hover .topbar-track {
+  animation-play-state: paused;
+}
+.topbar-group {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+.topbar-item {
+  flex-shrink: 0;
+  padding: 0 1.75rem;
 }
 
 /* Navbar */
@@ -1046,6 +1065,11 @@ h1, h2, h3, .brand, .btn {
   100% { transform: scale(1); }
 }
 
+@keyframes marqueeRtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 /* Responsive adjustments */
 @media (min-width: 576px) {
   .cart-panel {
@@ -1078,7 +1102,8 @@ h1, h2, h3, .brand, .btn {
 }
 
 @media (max-width: 575.98px) {
-  .topbar { font-size: .8rem; padding: .45rem .75rem; }
+  .topbar { font-size: .8rem; padding: .45rem 0; }
+  .topbar-item { padding: 0 1.25rem; }
   .hero-eyebrow { font-size: .78rem; padding: .3rem .75rem; }
   .hero-actions .btn { flex: 1 1 100%; text-align: center; }
   .hero-stats {
@@ -1132,5 +1157,27 @@ h1, h2, h3, .brand, .btn {
   .js-reveal {
     opacity: 1;
     transform: none;
+  }
+  .topbar {
+    overflow: visible;
+    white-space: normal;
+    text-align: center;
+    padding: .48rem 1rem;
+  }
+  .topbar-track {
+    display: block;
+    width: auto;
+    animation: none;
+  }
+  .topbar-group {
+    display: block;
+    min-width: 0;
+  }
+  .topbar-group[aria-hidden="true"],
+  .topbar-dup {
+    display: none;
+  }
+  .topbar-item {
+    padding: 0;
   }
 }
